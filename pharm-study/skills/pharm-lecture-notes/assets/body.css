@@ -1,0 +1,70 @@
+/* 정리본 본문 스타일 — 진초록·연두·남색·노랑 상자로 구역을 나눈다.
+   색·두께·크기는 바꾸지 않는다. cover.html의 <style>과 함께 <head>에 넣는다. */
+@page { size: A4; margin: 14mm 13mm 16mm 13mm; }
+:root{
+  --g9:#1b6e2b;   /* 진초록: 장 제목, 절 띠, 기출 카드 머리, 정답, 핵심 용어 */
+  --g8:#1a5424;   /* 표 머리 글자 */
+  --lime:#7cb342; /* 연두: 소절 막대, 요령 상자 막대 */
+  --lime-t:#4a7c15; /* 요령 상자 라벨 */
+  --th:#e4f0de;   /* 표 머리 배경 */
+  --tb:#a6bda8;   /* 표 선 */
+  --soft:#f3f8f1; --soft-b:#c8ddc6;   /* 개념·흐름 상자 */
+  --tip:#f2f9e8;                      /* 요령 상자 배경 */
+  --navy:#000058; --lav:#ecedf5;      /* 읽는 법·왜 상자 */
+  --amber:#e0a800; --amber-t:#9a7400; --cream:#fdf8e3; /* 주의·예외 상자 */
+  --q-b:#9cc48f; --q-ans:#f5faf2; --q-dash:#c9d9c3;   /* 기출 카드 */
+  --red:#c62828;  /* ★, 반복 출제 태그 */
+  --ink:#111111; --sub:#666666;
+}
+body{font-family:"Noto Sans CJK KR",sans-serif;font-size:10.3pt;line-height:1.65;color:var(--ink);word-break:keep-all;margin:0;}
+b,strong{font-weight:700;}
+.g{color:var(--g9);font-weight:700;}           /* 핵심 용어·정답 속 강조 */
+.star{color:var(--red);font-weight:700;}       /* ★, ★★, ★★★ */
+
+/* 장 제목 */
+h1.chap{font-size:16.8pt;color:var(--g9);font-weight:700;margin:0 0 1mm;}
+.chap-sub{font-size:9pt;color:var(--sub);padding-bottom:2.2mm;border-bottom:0.6mm solid var(--g9);margin-bottom:3.5mm;}
+
+/* 절 제목: 진초록 띠 + 흰 글자 */
+h2{background:var(--g9);color:#fff;font-size:12pt;font-weight:700;padding:1.6mm 3.2mm;margin:5mm 0 3mm;break-after:avoid;}
+h2 .star{color:var(--red);}
+/* 소절 제목: 연두 막대 + 진초록 글자 */
+h3{border-left:1mm solid var(--lime);color:var(--g9);font-size:11.2pt;font-weight:700;padding:0.3mm 0 0.3mm 2.2mm;margin:4mm 0 2mm;break-after:avoid;}
+
+/* 표 */
+table{width:100%;border-collapse:collapse;margin:2mm 0 3mm;font-size:9.4pt;line-height:1.5;break-inside:auto;}
+th{background:var(--th);color:var(--g8);font-weight:700;border:0.25mm solid var(--tb);padding:1.3mm 2mm;text-align:center;}
+td{border:0.25mm solid var(--tb);padding:1.3mm 2mm;vertical-align:top;}
+tr{break-inside:avoid;}
+
+/* 상자 공통 */
+.box,.soft,.tip,.warn,.fix,.memo{padding:2.6mm 3.2mm;margin:2.5mm 0 3mm;break-inside:avoid;}
+.lbl{display:block;font-size:8.4pt;font-weight:700;margin-bottom:0.8mm;}
+
+/* 읽는 법·왜·공지·요약 (남색) */
+.box{background:var(--lav);border-left:1mm solid var(--navy);}
+.box .lbl{color:var(--navy);}
+/* 개념·흐름·강의 설명 (연한 초록 + 얇은 테두리) */
+.soft,.memo{background:var(--soft);border:0.25mm solid var(--soft-b);border-radius:1mm;}
+.soft .lbl,.memo .lbl{color:var(--g9);}
+/* 외우는 요령·시험이 노리는 줄 (연두 막대) */
+.tip{background:var(--tip);border-left:1mm solid var(--lime);}
+.tip .lbl{color:var(--lime-t);}
+/* 예외·주의·사실 확인 (노랑) */
+.warn,.fix{background:var(--cream);border-left:1mm solid var(--amber);}
+.warn .lbl,.fix .lbl{color:var(--amber-t);}
+
+/* 교재·슬라이드 위치 태그 */
+.ref{display:inline-block;background:var(--th);color:var(--g8);font-size:7.8pt;font-weight:700;padding:0 1.4mm;border-radius:0.8mm;margin-left:1mm;}
+.ref.out{background:#f1f1ef;color:#777;}
+
+/* 기출 확인 · 예상문제 카드 */
+.qcard{border:0.25mm solid var(--q-b);border-radius:1mm;margin:3mm 0;overflow:hidden;break-inside:avoid;}
+.qcard .qh{background:var(--g9);color:#fff;font-size:8.6pt;font-weight:700;padding:1mm 3mm;display:flex;justify-content:space-between;}
+.qcard .qh .rep{color:var(--red);margin-left:2mm;}     /* ★ 3년 연속 */
+.qcard .qh .yrs{font-weight:400;}
+.qcard .qq{padding:2.2mm 3mm 1.6mm;font-size:9.7pt;font-weight:700;}
+.qcard .qo{padding:0 3mm 2.2mm;font-size:9.2pt;}
+.qcard .qo span{margin-right:4mm;}
+.qcard .qa{background:var(--q-ans);border-top:0.3mm dashed var(--q-dash);padding:2mm 3mm;font-size:9.1pt;}
+.qcard .qa .ans{color:var(--g9);font-weight:700;margin-right:1.5mm;}

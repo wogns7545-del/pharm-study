@@ -1,0 +1,35 @@
+<!-- 정리본 표지 템플릿. 로고는 선택: assets/logo.png가 없으면 <img class="logo"> 줄을 지운다.
+     본문 HTML의 <body> 맨 앞에 .cover 블록을 넣고, <style> 안의 규칙을 본문 CSS에 합친다.
+     {{...}} 자리만 바꾼다. 위치·크기·색은 바꾸지 않는다.
+     전제: @page { size:A4; margin:14mm 13mm 16mm 13mm } (본문과 같은 여백) -->
+<style>
+.cover{position:relative;height:267mm;break-after:page;font-family:"Noto Sans CJK KR",sans-serif;}
+.cover .bar{position:absolute;top:0;left:0;right:0;height:9mm;border-radius:1.2mm;overflow:hidden;display:flex;}
+.cover .bar .d{flex:0 0 62%;background:#1b6e2b;}
+.cover .bar .l{flex:1;background:#7cb342;}
+.cover .logo{position:absolute;top:52mm;left:50%;width:40mm;transform:translateX(-50%);}
+.cover .eng{position:absolute;top:103.4mm;left:0;right:0;text-align:center;font-size:11.5pt;font-weight:700;color:#7cb342;letter-spacing:1.19em;padding-left:1.19em;}
+.cover .eng.long{letter-spacing:0.8em;padding-left:0.8em;}
+.cover .t{position:absolute;top:112.6mm;left:0;right:0;text-align:center;font-size:26.6pt;font-weight:700;line-height:34.5pt;}
+.cover .t .t1{color:#1b6e2b;display:block;}
+.cover .t .t2{color:#000058;display:block;}
+.cover .rule{position:absolute;top:143.5mm;left:50%;width:46mm;height:0.75mm;background:#7cb342;transform:translateX(-50%);}
+.cover .toc{position:absolute;bottom:19mm;left:6mm;right:6mm;background:#f6faf4;border:0.3mm solid #c8ddc6;border-radius:2mm;padding:6.75mm 9mm 7.85mm 9mm;font-size:9.6pt;line-height:18.75pt;color:#111111;}
+.cover .toc .row{display:flex;}
+.cover .toc .no{flex:0 0 17mm;color:#7cb342;font-weight:700;}
+.cover .toc .nm{color:#1b6e2b;font-weight:700;}
+.cover .series{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:9pt;font-weight:700;color:#39493b;}
+</style>
+
+<div class="cover">
+  <div class="bar"><div class="d"></div><div class="l"></div></div>
+  <img class="logo" src="{{LOGO_DATA_URI}}" alt="">
+  <div class="eng">{{ENGLISH_NAME}}</div>
+  <div class="t"><span class="t1">{{TITLE_LINE_1}}</span><span class="t2">{{TITLE_LINE_2}}</span></div>
+  <div class="rule"></div>
+  <div class="toc">
+    {{TOC_ROWS}}
+    <!-- 한 줄 형식: <div class="row"><span class="no">6장</span><span><span class="nm">보체</span> — 세 경로, 전환효소, 조절단백질, 결핍증</span></div> -->
+  </div>
+  <div class="series">JJ소스</div>
+</div>
